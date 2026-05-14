@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线题库刷题系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 在线题库刷题系统</h1>
+            <div class="stats">
+                <span id="totalStats">总题数: 0</span>
+                <span id="wrongStats">错题数: 0</span>
+                <span id="accuracyStats">正确率: 0%</span>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="quiz">刷题模式</button>
+            <button class="tab-btn" data-tab="manage">题目管理</button>
+            <button class="tab-btn" data-tab="wrong">错题本</button>
+            <button class="tab-btn" data-tab="stats">学习统计</button>
+        </nav>
+
+        <div id="quiz" class="tab-content active">
+            <div class="controls">
+                <div class="filter-group">
+                    <label>刷题模式:</label>
+                    <select id="modeSelect">
+                        <option value="sequential">顺序刷题</option>
+                        <option value="random">随机刷题</option>
+                        <option value="wrong">只刷错题</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>难度筛选:</label>
+                    <select id="difficultyFilter">
+                        <option value="">全部难度</option>
+                        <option value="1">⭐ 简单</option>
+                        <option value="2">⭐⭐ 较易</option>
+                        <option value="3">⭐⭐⭐ 中等</option>
+                        <option value="4">⭐⭐⭐⭐ 较难</option>
+                        <option value="5">⭐⭐⭐⭐⭐ 困难</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>标签筛选:</label>
+                    <select id="tagFilter">
+                        <option value="">全部标签</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>自适应难度:</label>
+                    <label class="switch">
+                        <input type="checkbox" id="adaptiveMode">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <button id="startBtn" class="btn btn-primary">开始刷题</button>
+            </div>
+
+            <div id="quizArea" class="quiz-area hidden">
+                <div class="progress-bar">
+                    <div class="progress-info">
+                        <span id="progressText">第 1 / 10 题</span>
+                        <span id="recommendedDifficulty"></span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div id="questionCard" class="question-card">
+                    <div class="question-header">
+                        <span id="questionType" class="type-badge">单选题</span>
+                        <span id="questionDifficulty" class="difficulty-badge">⭐⭐⭐</span>
+                        <span id="questionTags" class="tags"></span>
+                    </div>
+                    <div id="questionStem" class="question-stem"></div>
+                    <div id="optionsArea" class="options-area"></div>
+                    <div id="resultArea" class="result-area hidden">
+                        <div id="resultIcon" class="result-icon"></div>
+                        <div id="correctAnswer" class="correct-answer"></div>
+                        <div id="explanation" class="explanation"></div>
+                    </div>
+                    <div class="quiz-actions">
+                        <button id="submitBtn" class="btn btn-primary">提交答案</button>
+                        <button id="skipBtn" class="btn btn-secondary">跳过</button>
+                        <button id="nextBtn" class="btn btn-primary hidden">下一题</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">📝</div>
+                <h3>暂无题目</h3>
+                <p>请先在"题目管理"中导入题目</p>
+            </div>
+        </div>
+
+        <div id="manage" class="tab-content">
+            <div class="manage-panel">
+                <div class="import-section">
+                    <h3>批量导入题目 (JSON格式)</h3>
+                    <textarea id="importArea" placeholder='[
+  {
+    "id": 1,
+    "type": "single",
+    "stem": "题目题干",
+    "options": ["选项A", "选项B", "选项C", "选项D"],
+    "answer": "A",
+    "explanation": "答案解析",
+    "difficulty": 3,
+    "tags": ["标签1", "标签2"]
+  }
+]'></textarea>
+                    <div class="import-actions">
+                        <button id="importBtn" class="btn btn-primary">导入题目</button>
+                        <button id="clearBtn" class="btn btn-danger">清空题目</button>
+                    </div>
+                </div>
+                <div class="question-list">
+                    <h3>题目列表 (<span id="questionCount">0</span>)</h3>
+                    <div id="questionList"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="wrong" class="tab-content">
+            <div class="wrong-panel">
+                <h3>我的错题本 (<span id="wrongCount">0</span>)</h3>
+                <div id="wrongList"></div>
+                <button id="practiceWrongBtn" class="btn btn-primary">开始刷错题</button>
+            </div>
+        </div>
+
+        <div id="stats" class="tab-content">
+            <div class="stats-panel">
+                <h3>学习统计</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="statTotal">0</div>
+                        <div class="stat-label">总答题数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statCorrect">0</div>
+                        <div class="stat-label">答对题数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statWrong">0</div>
+                        <div class="stat-label">答错题数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statAccuracy">0%</div>
+                        <div class="stat-label">总正确率</div>
+                    </div>
+                </div>
+                <div class="recent-stats">
+                    <h4>近20题正确率: <span id="recentAccuracy">0%</span></h4>
+                    <div class="accuracy-bar">
+                        <div id="accuracyFill" class="accuracy-fill"></div>
+                    </div>
+                </div>
+                <button id="resetBtn" class="btn btn-danger">重置学习记录</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

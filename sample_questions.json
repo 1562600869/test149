@@ -1,0 +1,193 @@
+[
+  {
+    "id": 1,
+    "type": "single",
+    "stem": "Python中，以下哪个是正确的变量命名？",
+    "options": ["123abc", "my-var", "my_var", "class"],
+    "answer": "C",
+    "explanation": "Python变量名不能以数字开头，不能包含连字符，不能使用关键字。my_var是正确的命名方式。",
+    "difficulty": 1,
+    "tags": ["Python", "基础语法"]
+  },
+  {
+    "id": 2,
+    "type": "single",
+    "stem": "以下哪个不是Python的内置数据类型？",
+    "options": ["list", "dict", "array", "tuple"],
+    "answer": "C",
+    "explanation": "array不是Python的内置数据类型，需要通过import array模块来使用。list、dict、tuple都是Python的内置数据类型。",
+    "difficulty": 2,
+    "tags": ["Python", "数据类型"]
+  },
+  {
+    "id": 3,
+    "type": "multiple",
+    "stem": "以下哪些是Python的关键字？",
+    "options": ["def", "function", "return", "print"],
+    "answer": ["A", "C"],
+    "explanation": "def和return是Python的关键字，function不是关键字，print在Python 3中是内置函数而不是关键字。",
+    "difficulty": 3,
+    "tags": ["Python", "关键字"]
+  },
+  {
+    "id": 4,
+    "type": "multiple",
+    "stem": "以下哪些是不可变数据类型？",
+    "options": ["列表", "元组", "字符串", "字典"],
+    "answer": ["B", "C"],
+    "explanation": "元组和字符串是不可变数据类型，列表和字典是可变数据类型。",
+    "difficulty": 2,
+    "tags": ["Python", "数据类型", "不可变"]
+  },
+  {
+    "id": 5,
+    "type": "judge",
+    "stem": "Python中的列表索引是从0开始的。",
+    "answer": "正确",
+    "explanation": "Python中的列表、字符串等序列类型的索引都是从0开始的，这是Python的标准行为。",
+    "difficulty": 1,
+    "tags": ["Python", "列表", "索引"]
+  },
+  {
+    "id": 6,
+    "type": "judge",
+    "stem": "在Python中，使用'=='比较两个对象时，比较的是它们的内存地址。",
+    "answer": "错误",
+    "explanation": "'=='比较的是两个对象的值是否相等，'is'才是比较对象的内存地址。",
+    "difficulty": 3,
+    "tags": ["Python", "比较运算符"]
+  },
+  {
+    "id": 7,
+    "type": "fill",
+    "stem": "Python中，用于定义函数的关键字是______。",
+    "answer": "def",
+    "explanation": "def是define的缩写，用于在Python中定义一个函数。格式为：def 函数名(参数):",
+    "difficulty": 1,
+    "tags": ["Python", "函数", "关键字"]
+  },
+  {
+    "id": 8,
+    "type": "fill",
+    "stem": "在Python中，______函数用于获取对象的长度。",
+    "answer": "len",
+    "explanation": "len()函数是Python的内置函数，用于获取字符串、列表、元组等序列对象的长度。",
+    "difficulty": 1,
+    "tags": ["Python", "内置函数", "长度"]
+  },
+  {
+    "id": 9,
+    "type": "single",
+    "stem": "以下哪个方法可以向列表末尾添加元素？",
+    "options": ["add()", "append()", "insert()", "extend()"],
+    "answer": "B",
+    "explanation": "append()方法用于在列表末尾添加单个元素；extend()用于添加多个元素；insert()用于在指定位置插入；add()是集合的方法。",
+    "difficulty": 2,
+    "tags": ["Python", "列表", "方法"]
+  },
+  {
+    "id": 10,
+    "type": "single",
+    "stem": "Python中，以下哪个不是循环关键字？",
+    "options": ["for", "while", "loop", "break"],
+    "answer": "C",
+    "explanation": "Python中没有loop关键字，使用for和while来实现循环，break用于跳出循环。",
+    "difficulty": 1,
+    "tags": ["Python", "循环"]
+  },
+  {
+    "id": 11,
+    "type": "multiple",
+    "stem": "以下哪些是Python中的逻辑运算符？",
+    "options": ["&&", "and", "||", "or"],
+    "answer": ["B", "D"],
+    "explanation": "Python使用and、or、not作为逻辑运算符，&&和||是C/Java等语言的逻辑运算符。",
+    "difficulty": 2,
+    "tags": ["Python", "运算符", "逻辑"]
+  },
+  {
+    "id": 12,
+    "type": "judge",
+    "stem": "Python中的字典可以使用整数作为键。",
+    "answer": "正确",
+    "explanation": "Python字典的键可以是任何不可变类型，包括整数、字符串、元组等。",
+    "difficulty": 2,
+    "tags": ["Python", "字典", "键"]
+  },
+  {
+    "id": 13,
+    "type": "fill",
+    "stem": "Python中，用于捕获异常的关键字是try和______。",
+    "answer": "except",
+    "explanation": "Python使用try和except来捕获和处理异常，格式为：try: 代码块 except 异常类型: 处理代码",
+    "difficulty": 2,
+    "tags": ["Python", "异常处理"]
+  },
+  {
+    "id": 14,
+    "type": "single",
+    "stem": "以下哪个方法可以用来读取文件的所有内容？",
+    "options": ["read()", "readline()", "readlines()", "readall()"],
+    "answer": "A",
+    "explanation": "read()读取整个文件内容；readline()读取一行；readlines()读取所有行并返回列表；没有readall()方法。",
+    "difficulty": 3,
+    "tags": ["Python", "文件操作"]
+  },
+  {
+    "id": 15,
+    "type": "multiple",
+    "stem": "以下哪些是Python的内置函数？",
+    "options": ["print()", "printf()", "len()", "size()"],
+    "answer": ["A", "C"],
+    "explanation": "print()和len()是Python内置函数；printf()是C语言的函数；size()不是Python内置函数。",
+    "difficulty": 2,
+    "tags": ["Python", "内置函数"]
+  },
+  {
+    "id": 16,
+    "type": "judge",
+    "stem": "在Python中，一个函数可以返回多个值。",
+    "answer": "正确",
+    "explanation": "Python函数可以通过返回元组的方式返回多个值，例如：return a, b",
+    "difficulty": 2,
+    "tags": ["Python", "函数", "返回值"]
+  },
+  {
+    "id": 17,
+    "type": "fill",
+    "stem": "Python中，______关键字用于定义类。",
+    "answer": "class",
+    "explanation": "class关键字用于在Python中定义一个类，是面向对象编程的基础。",
+    "difficulty": 1,
+    "tags": ["Python", "类", "面向对象"]
+  },
+  {
+    "id": 18,
+    "type": "single",
+    "stem": "以下哪个不是Python的特性？",
+    "options": ["解释型", "编译型", "跨平台", "面向对象"],
+    "answer": "B",
+    "explanation": "Python是解释型语言，不是编译型语言。Python代码在运行时由解释器逐行执行。",
+    "difficulty": 3,
+    "tags": ["Python", "语言特性"]
+  },
+  {
+    "id": 19,
+    "type": "single",
+    "stem": "Python中，以下哪个表示空值？",
+    "options": ["null", "nil", "None", "undefined"],
+    "answer": "C",
+    "explanation": "None是Python中表示空值的特殊对象；null是Java/JS的；nil是Ruby/Lua的；undefined是JS的。",
+    "difficulty": 1,
+    "tags": ["Python", "空值"]
+  },
+  {
+    "id": 20,
+    "type": "judge",
+    "stem": "Python中的字符串可以通过索引进行修改。",
+    "answer": "错误",
+    "explanation": "Python中的字符串是不可变对象，不能通过索引直接修改。需要修改时通常创建新字符串。",
+    "difficulty": 3,
+    "tags": ["Python", "字符串", "不可变"]
+  }
+]
